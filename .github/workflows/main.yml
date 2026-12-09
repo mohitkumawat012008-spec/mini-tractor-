@@ -11,36 +11,35 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-            - name: Unzip project
+      - name: Find ZIP file
         run: |
-          unzip -o mini-tractor.zip -d project
-          echo "ZIP files:"
-          find project -maxdepth 5 -type f | head -200
-          echo "Searching gradlew:"
-          find project -type f -name gradlew
+          echo "Repository files:"
+          find . -maxdepth 3 -type f
+
+      - name: Unzip project
+        run: |
+          mkdir -p project
+          unzip -o "mini-tractor.zip" -d project
+
+      - name: Find Gradle wrapper
+        run: |
+          find project -name gradlew -type f
 
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: 17
 
       - name: Build APK
         run: |
-          GRADLEW=$(find project -type f -name gradlew | head -1)
-          if [ -z "$GRADLEW" ]; then
-            echo "ERROR: gradlew is missing from ZIP"
-            exit 1
-          fi
-          chmod +x "$GRADLEW"
-          cd "$(dirname "$GRADLEW")"
+          chmod +x "$(find project -name gradlew -type f | head -1)"
+          cd "$(dirname "$(find "$GITHUB_WORKSPACE/project" -name gradlew -type f | head -1)")"
           ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Mini-Tractor-APK
-          path: project/**/build/outputs/apk/debug/*.apk
-
-
+          path: project/**/*.apk
           
