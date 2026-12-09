@@ -11,13 +11,13 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Unzip project
+            - name: Unzip project
         run: |
-          unzip -o "MINI TRACTOR_Google AI Studio.zip" -d project
-          echo "Files inside ZIP:"
+          unzip -o mini-tactor.zip -d project
+          echo "ZIP files:"
           find project -maxdepth 5 -type f | head -200
-          echo "Searching for Gradle files:"
-          find project -type f \( -name gradlew -o -name build.gradle -o -name settings.gradle -o -name gradlew.bat \)
+          echo "Searching gradlew:"
+          find project -type f -name gradlew
 
       - name: Set up JDK
         uses: actions/setup-java@v4
