@@ -13,7 +13,7 @@ jobs:
 
       - name: Unzip project
         run: |
-          unzip -o minitactor.zip -d project
+      unzip -o mini-tractor.zip -d project
           find project -maxdepth 3 -type f | head -100
 
       - name: Set up JDK
