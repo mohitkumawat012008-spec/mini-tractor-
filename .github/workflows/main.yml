@@ -14,7 +14,7 @@ jobs:
       - name: Unzip project
         run: |
           unzip -o mini-tractor.zip -d project
-          find project -maxdepth 4 -type f | head -100
+          find project -name gradlew -type f
 
       - name: Set up JDK
         uses: actions/setup-java@v4
@@ -22,18 +22,22 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name:  APK
+      - name: Build APK
         run: |
           cd project
-          gradle assembleDebug
+          GRADLEW=$(find . -name gradlew -type f | head -1)
+          if [ -z "$GRADLEW" ]; then
+            echo "ERROR: gradlew not found"
+            exit 1
+          fi
+          chmod +x "$GRADLEW"
+          cd "$(dirname "$GRADLEW")"
+          ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Mini-Tractor-APK
           path: project/**/build/outputs/apk/debug/*.apk
-
+          if-no-files-found: error
           
