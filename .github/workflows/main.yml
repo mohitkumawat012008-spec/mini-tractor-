@@ -13,7 +13,7 @@ jobs:
 
             - name: Unzip project
         run: |
-          unzip -o mini-tactor.zip -d project
+          unzip -o "mini-tactor.zip" -d project
           echo "ZIP files:"
           find project -maxdepth 5 -type f | head -200
           echo "Searching gradlew:"
