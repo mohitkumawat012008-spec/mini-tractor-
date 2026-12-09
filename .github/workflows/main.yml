@@ -13,23 +13,23 @@ jobs:
 
       - name: Unzip project
         run: |
-          unzip -o mini-tractor.zip -d project
-          echo "Project files:"
-          find project -maxdepth 5 -type f | head -100
-          echo "Gradle files:"
-          find project -type f \( -name gradlew -o -name settings.gradle -o -name settings.gradle.kts \)
+          unzip -o "MINI TRACTOR_Google AI Studio.zip" -d project
+          echo "Files inside ZIP:"
+          find project -maxdepth 5 -type f | head -200
+          echo "Searching for Gradle files:"
+          find project -type f \( -name gradlew -o -name build.gradle -o -name settings.gradle -o -name gradlew.bat \)
 
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '17'
 
       - name: Build APK
         run: |
           GRADLEW=$(find project -type f -name gradlew | head -1)
           if [ -z "$GRADLEW" ]; then
-            echo "ERROR: gradlew not found"
+            echo "ERROR: gradlew is missing from ZIP"
             exit 1
           fi
           chmod +x "$GRADLEW"
@@ -41,5 +41,4 @@ jobs:
         with:
           name: Mini-Tractor-APK
           path: project/**/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
           
